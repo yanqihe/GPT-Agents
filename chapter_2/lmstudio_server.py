@@ -4,7 +4,7 @@ from openai import OpenAI
 client = OpenAI(base_url="http://localhost:1234/v1", api_key="not-needed")
 
 completion = client.chat.completions.create(
-  model="local-model", # this field is currently unused
+  model="google/gemma-4-12b-qat:2", # google/gemma-4-12b-qat:2 this field is currently unused
   messages=[
     {"role": "system", "content": "Always answer in rhymes."},
     {"role": "user", "content": "Introduce yourself."}

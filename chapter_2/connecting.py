@@ -5,10 +5,14 @@ from dotenv import load_dotenv
 # Load API key from .env file
 load_dotenv()
 api_key = os.getenv('OPENAI_API_KEY')
+# 读取中转的 BASE_URL，如果 .env 里没找到，会默认去系统环境变量里找
+base_url = os.getenv('OPENAI_BASE_URL')
 # Ensure the API key is available
 if not api_key:
     raise ValueError("No API key found. Please check your .env file.")
-client = OpenAI(api_key=api_key)
+if not base_url:
+    raise ValueError("No BASE_URL found. Please check your .env file.")
+client = OpenAI(api_key=api_key, base_url=base_url)
 
 
 # Example function to query ChatGPT

@@ -1,8 +1,12 @@
+import os
 from openai import OpenAI
 from dotenv import load_dotenv
 
 
 load_dotenv()  # loading and setting the api key can be done in one step
+api_key = os.getenv('OPENAI_API_KEY')
+base_url = os.getenv('OPENAI_BASE_URL')
+client = OpenAI(api_key=api_key, base_url=base_url)
 client = OpenAI()
 
 
@@ -11,10 +15,10 @@ def ask_chatgpt(messages):
     response = client.chat.completions.create(
         model="gpt-4-1106-preview",
         messages=messages,
-        temperature=0.7,   
-        response_format={"type": "json_object"},     
-        )       
-    
+        temperature=1.0,
+        response_format={"type": "json_object"},
+        )
+ 
     return response.choices[0].message.content
 
 
